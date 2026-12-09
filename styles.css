@@ -31,3 +31,36 @@
 .door-call:hover b{color:var(--orange)}
 @media(max-width:900px){.door-grid{grid-template-columns:1fr;gap:34px}.door-panel{padding:30px}}
 @media(max-width:640px){.door-band{padding:62px 0}.door-copy h2{font-size:40px;margin:20px 0 16px}.door-copy p{font-size:13px}.door-copy .door-caveat{font-size:11px;margin-bottom:26px}.door-copy .button{width:100%}.door-panel{padding:26px 22px}.door-list{gap:15px}}
+
+/* Floating contact actions: keep direct calling just below WhatsApp. */
+.whatsapp-float{bottom:84px}
+.call-float{position:fixed;z-index:50;right:25px;bottom:25px;background:var(--orange);color:#fff;display:flex;align-items:center;gap:10px;padding:13px 19px;border-radius:999px;box-shadow:0 8px 28px rgba(7,25,43,.25);font-size:11px;font-weight:700;transition:transform .2s,box-shadow .2s,background .2s}
+.call-float:hover{transform:translateY(-3px);box-shadow:0 12px 34px rgba(7,25,43,.3);background:#e76e26}
+.call-float svg{height:20px;width:20px;fill:currentColor}
+.call-float:focus-visible,.whatsapp-float:focus-visible{outline:3px solid #07192b;outline-offset:4px}
+@media(max-width:640px){.whatsapp-float{bottom:78px}.call-float{right:16px;bottom:16px;padding:13px;border-radius:50%;height:52px;width:52px;justify-content:center}.call-float span{display:none}.call-float svg{height:23px;width:23px}}
+
+/* Home hero: services enter in sequence beside a clear quotation action. */
+.hero-inner{padding-bottom:76px}
+.hero-main{display:grid;grid-template-columns:minmax(0,1fr) 300px;align-items:center;gap:clamp(28px,5vw,76px);width:100%}
+.hero-copy{max-width:760px}
+.hero-services{margin-top:24px}
+.hero-services-label{display:block;margin-bottom:11px;color:#ff985b;font-size:9px;font-weight:700;letter-spacing:.18em}
+.hero-service-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.hero-service-list li{opacity:0;animation:heroServiceIn .55s cubic-bezier(.2,.7,.2,1) forwards}
+.hero-service-list li:nth-child(1){animation-delay:.2s}
+.hero-service-list li:nth-child(2){animation-delay:.48s}
+.hero-service-list li:nth-child(3){animation-delay:.76s}
+@keyframes heroServiceIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.hero-service-list a{height:100%;min-height:42px;display:flex;align-items:center;gap:8px;padding:9px 10px;border:1px solid rgba(255,255,255,.23);background:rgba(5,20,34,.24);color:#f4f6f8;font-size:10px;line-height:1.35;transition:background .2s,border-color .2s,transform .2s}
+.hero-service-list a:hover{background:rgba(255,107,26,.18);border-color:var(--orange);transform:translateY(-2px)}
+.hero-service-list a span{flex:0 0 auto;color:var(--orange2);font-size:13px}
+.hero-quote{padding:27px 24px 24px;background:rgba(5,20,34,.8);border:1px solid rgba(255,255,255,.22);border-top:3px solid var(--orange);backdrop-filter:blur(10px);box-shadow:0 18px 48px rgba(0,0,0,.18)}
+.hero-quote-label{display:block;color:#ff985b;font-size:8px;font-weight:700;line-height:1.5;letter-spacing:.14em}
+.hero-quote h2{font:800 29px/1.05 var(--display);letter-spacing:-.045em;margin:17px 0 10px}
+.hero-quote h2 em{font-style:normal;color:var(--orange)}
+.hero-quote p{font-size:11px;line-height:1.7;color:#c7d0d8;margin:0 0 18px}
+.hero-quote-button{width:100%;gap:10px;padding:15px 13px;font-size:10px}
+@media(max-width:900px){.hero-main{grid-template-columns:minmax(0,1fr) 250px;gap:22px}.hero-quote{padding:22px 18px}.hero-quote h2{font-size:25px}.hero-service-list{gap:6px}.hero-service-list a{font-size:9px;padding:8px 7px}}
+@media(max-width:640px){.hero{height:auto;min-height:calc(100svh - 141px);max-height:none}.hero-inner{min-height:calc(100svh - 141px);height:auto;justify-content:flex-start;padding-top:32px;padding-bottom:73px}.hero-main{grid-template-columns:1fr;gap:17px}.hero-copy{max-width:100%}.slide-kicker{margin:22px 0 11px}.slide h1{font-size:clamp(43px,11.5vw,58px)}.hero-lead{font-size:11px;line-height:1.6;max-width:360px;margin:14px 0 0}.hero-services{margin-top:15px}.hero-services-label{font-size:8px;margin-bottom:7px}.hero-service-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.hero-service-list a{min-height:46px;padding:6px 6px;font-size:8px;gap:5px}.hero-service-list a span{font-size:11px}.hero-quote{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px;padding:12px 13px;border-top-width:2px}.hero-quote-label{grid-column:1/-1;font-size:7px}.hero-quote h2{font-size:18px;line-height:1.1;margin:4px 0 0}.hero-quote h2 br{display:none}.hero-quote p{display:none}.hero-quote-button{width:auto;min-width:150px;padding:12px 10px;font-size:9px;gap:8px}.hero-bottom{bottom:18px}.hero-caption{font-size:6px}.hero-shade{background:linear-gradient(90deg,rgba(4,17,29,.92),rgba(4,17,29,.72)),linear-gradient(0deg,rgba(4,17,29,.65),transparent 60%)}}
+@media(prefers-reduced-motion:reduce){.hero-service-list li{opacity:1;animation:none}}
